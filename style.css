@@ -1,0 +1,228 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    background: #000;
+    color: #33da00;
+    overflow-x: hidden;
+    overflow-y: auto;
+    opacity: 0;
+    animation: pageFade 1.2s ease forwards;
+}
+
+@keyframes pageFade {
+    to { opacity: 1; }
+}
+
+.container {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    text-align: center;
+}
+
+.bg-waves {
+    position: fixed;
+    inset: 0;
+    width: 140%;
+    height: 140%;
+    background:
+            radial-gradient(circle at 20% 30%, #000, transparent 40%),
+            radial-gradient(circle at 70% 60%, #03014a, transparent 45%),
+            radial-gradient(circle at 40% 80%, #03c806, transparent 50%);
+    animation: waveMove 12s linear infinite;
+    z-index: -1;
+}
+
+@keyframes waveMove {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(-25%, -20%); }
+    100% { transform: translate(0, 0); }
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+@keyframes starTwinkle {
+    from { opacity: 0.2; }
+    to   { opacity: 1; }
+}
+
+.planets {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.planet-wrapper,
+.planet {
+    will-change: transform;
+}
+
+.planet-wrapper {
+    position: absolute;
+    animation: float 14s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%   { transform: translate(0, 0); }
+    50%  { transform: translate(20px, -30px); }
+    100% { transform: translate(0, 0); }
+}
+
+.planet {
+    width: 100%;
+    display: block;
+    transform-origin: center;
+    animation: spin linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.p1 { width: 50px; top: 10%; left: 15%; animation-duration: 10s; }
+.p2 { width: 90px; top: 30%; left: 70%; animation-duration: 16s; }
+.p3 { width: 120px; top: 60%; left: 20%; animation-duration: 9s; }
+.p4 { width: 70px; top: 75%; left: 80%; animation-duration: 18s; }
+.p5 { width: 60px; top: 45%; left: 50%; animation-duration: 12s; }
+.p6 { width: 40px; top: 5%; left: 60%; animation-duration: 22s; }
+.p7 { width: 50px; top: 85%; left: 30%; animation-duration: 8s; }
+.p8 { width: 80px; top: 25%; left: 40%; animation-duration: 15s; }
+
+.p1 .planet { animation-duration: 12s; }
+.p2 .planet { animation-duration: 20s; }
+.p3 .planet { animation-duration: 8s; animation-direction: reverse; }
+.p4 .planet { animation-duration: 25s; }
+.p5 .planet { animation-duration: 15s; }
+.p6 .planet { animation-duration: 35s; animation-direction: reverse; }
+.p7 .planet { animation-duration: 6s; }
+.p8 .planet { animation-duration: 18s; }
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px; /* replaces negative margin */
+}
+
+.profile img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #33da00;
+    box-shadow: 0 0 25px rgba(32,136,0,0.9);
+}
+
+.artist-name {
+    font-family: "BBH Bartle", sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+.des {
+    font-family: "Oswald", sans-serif;
+    font-size: 15px;
+    font-weight: 200;
+    color: #cb97ff;
+    margin-top: 6px;   /* recreated overlap feel safely */
+    margin-bottom: 10px;
+}
+
+.links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 22px 0; /* pulled closer without hacks */
+}
+
+.links a {
+    font-family: "BBH Bogle", sans-serif;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px;
+    text-decoration: none;
+    color: #1eec21;
+    border: 1px solid rgb(213, 154, 243);
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.links a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgb(213, 154, 243);
+}
+
+.release {
+    font-family: "BBH Bartle", sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    margin-bottom: 6px;
+}
+
+.tapename {
+    font-family: "Splash", cursive;
+    font-size: 50px;
+    font-weight: 600;
+    color: #a94bff;
+    margin-bottom: 6px;
+}
+
+#release-text {
+    font-family: "Handjet", sans-serif;
+    font-weight: 250;
+    max-width: 520px;
+    line-height: 1.7;
+    opacity: 0.9;
+    margin: 0 auto 20px;
+}
+
+.preview {
+    margin-top: 20px;
+    border-radius: 14px;
+    overflow: hidden;
+    animation: previewFade 4s ease;
+}
+
+@keyframes previewFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 12px;
+    opacity: 0.6;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .artist-name { font-size: 20px; }
+    .links a { padding: 16px; font-size: 14px; }
+    #release-text { font-size: 14px; }
+}
